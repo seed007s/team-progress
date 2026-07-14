@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EduFlow 교사</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="topbar">
+<h1 id="pageTitle">EduFlow 교사 화면</h1>
+<div class="top-actions">
+<a href="index.html"><button class="btn-outline">처음으로</button></a>
+<button id="logout" class="btn-red hidden">로그아웃</button>
+</div>
+</header>
+
+<main class="container">
+<section id="loginBox" class="card login">
+<h2>교사 로그인</h2>
+<div class="form-stack">
+<input id="email" type="email" placeholder="교사 이메일">
+<input id="password" type="password" placeholder="비밀번호">
+<button id="login" class="btn-primary">로그인</button>
+<p id="msg" class="notice">교사 계정으로 로그인하세요.</p>
+</div>
+</section>
+
+<div id="app" class="hidden">
+<section class="card">
+<div class="controls">
+<strong>교실 선택</strong>
+<div id="tabs" class="tabs"></div>
+</div>
+<div class="legend">
+<span><i class="dot complete"></i>완료</span>
+<span><i class="dot active-dot"></i>진행 중</span>
+<span><i class="dot pending-dot"></i>승인 대기</span>
+<span><i class="dot none-dot"></i>미시작</span>
+<span><i class="dot reject-dot"></i>반려</span>
+</div>
+</section>
+
+<section class="stats">
+<div class="card stat"><span>현재 교실</span><strong id="className">-</strong></div>
+<div class="card stat"><span>평균 진행률</span><strong id="average">0%</strong></div>
+<div class="card stat"><span>승인 대기</span><strong id="pending">0</strong></div>
+<div class="card stat"><span>완료 팀</span><strong id="finished">0</strong></div>
+</section>
+
+<section class="card">
+<h2>팀 전체 진행 현황</h2>
+<div class="table-wrap">
+<table id="dashboard" class="dashboard"></table>
+</div>
+</section>
+</div>
+</main>
+
+<div id="modal" class="modal-bg hidden">
+<div class="modal">
+<h3 id="modalTitle"></h3>
+<p id="modalText"></p>
+<div class="modal-actions">
+<button id="close" class="btn-light">취소</button>
+<button id="reject" class="btn-red">반려</button>
+<button id="approve" class="btn-green">승인</button>
+</div>
+</div>
+</div>
+
+<script type="module" src="teacher.js"></script>
+</body>
+</html>

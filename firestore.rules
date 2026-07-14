@@ -1,0 +1,35 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    function teacher() {
+      return signedIn()
+        && request.auth.token.email == "seeddawon@gmail.com";
+    }
+
+    match /projects/{projectId} {
+      allow read: if signedIn();
+      allow write: if teacher();
+
+      match /classes/{classId}/teams/{teamId} {
+        allow read: if signedIn();
+        allow create, delete: if teacher();
+
+        allow update: if teacher()
+          || (
+            signedIn()
+            && request.auth.token.email == null
+            && request.resource.data.currentStep == resource.data.currentStep
+            && request.resource.data.finished == resource.data.finished
+            && request.resource.data.requestStatus == "pending"
+            && request.resource.data.diff(resource.data).affectedKeys()
+              .hasOnly(["requestStatus","requestedAt"])
+          );
+      }
+    }
+  }
+}

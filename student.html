@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EduFlow 학생</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="topbar">
+<h1 id="pageTitle">EduFlow 학생 화면</h1>
+<a href="index.html"><button class="btn-outline">처음으로</button></a>
+</header>
+
+<main class="student-shell">
+<section class="card">
+<div class="controls">
+<label>교실 <select id="classSelect"></select></label>
+<label>팀 <select id="teamSelect"></select></label>
+<button id="connect" class="btn-primary">선택 완료</button>
+</div>
+<p id="msg" class="notice" style="margin-top:14px">교실과 팀을 선택하세요.</p>
+</section>
+
+<section id="panel" class="card hidden" style="margin-top:16px">
+<h2 id="teamTitle"></h2>
+<div id="steps"></div>
+<button id="request" class="btn-primary" style="width:100%">현재 단계 완료 요청</button>
+</section>
+</main>
+
+<script type="module" src="student.js"></script>
+</body>
+</html>
