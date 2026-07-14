@@ -9,6 +9,6 @@ export const firebaseConfig = {
 
 export const APP = {
   projectDocumentId: "eduflow-main",
-  teacherEmail: "seeddawon@gmail.com",
+  teacherEmail: "seed007s@gmail.com",
   defaultTitle: "EduFlow 프로젝트 진행 현황"
 };
